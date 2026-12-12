@@ -6,9 +6,70 @@
 @media (orientation:landscape) and (min-width:600px){.game{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:'board info' 'board feedback' 'board actions';grid-template-rows:auto auto 1fr;gap:10px 20px;align-items:center}.board{width:min(100%,700px,max(120px,calc(100dvh - 100px)));align-self:center}.actions{align-self:start}.info{align-self:end}#word{font-size:40px}#word .zh{font-size:20px}#playNote{display:none}}
 @media (max-height:500px) and (orientation:landscape){main{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}header h1{font-size:19px}header small{display:none}section{padding:6px;margin-top:4px}.game{gap:3px 10px}.board{width:min(100%,max(120px,calc(100dvh - 68px)))}#word{font-size:27px;min-height:30px}#word .zh{font-size:13px}.prompt{font-size:14px}.status{font-size:14px;min-height:32px}.actions button{padding:5px 8px;font-size:14px}.progress{margin:3px 0}}
 @media (max-width:380px){header .tools{gap:2px}header h1{font-size:17px}#settingsToggle,#parentToggle{padding:5px;font-size:12px}.actions button{font-size:14px;padding:6px}.board{width:min(100%,max(160px,calc(100dvh - 300px)))}}
-</style><main><header><div><small>翰林一上 · 第一、二課</small><h1>🏝️ 國字冒險島</h1></div><div class="tools"><b id="stars">⭐ 0</b><button id="settingsToggle" aria-expanded="false">設定</button><button id="parentToggle" aria-expanded="false">家長</button></div></header><section class="settings" id="settingsPanel" hidden><label>範圍 <select id="scope"><option value="all">兩課全部</option><option value="1">第一課 一起走</option><option value="2">第二課 大風吹</option><option value="weak">易錯字特訓</option></select></label><label id="penOnly"><input id="penInput" type="checkbox">僅用觸控筆</label><button id="start" class="primary">開始新冒險</button></section><section class="game" id="game"><div class="info"><div id="level">準備出發！</div><div class="progress"><div id="bar" style="width:0%"></div></div><div class="prompt" id="prompt">請依照筆順寫字</div><div class="prompt" id="word"></div></div><div class="board" id="board"><canvas id="canvas" width="600" height="600" aria-label="國字書寫區"></canvas></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite">正在準備筆順資料…</div><div id="win" hidden></div><p id="playNote">一筆一筆寫，寫完再抬起手指或筆。</p></div><div class="actions"><button id="retry">重新寫這個字</button><button id="hint">提示下一筆</button><button id="sound">🔊 音效開</button></div></section><section class="parent-panel" id="parentPanel" hidden><details open><summary>家長專區｜練習紀錄</summary><p class="muted">紀錄保存在目前瀏覽器；若瀏覽器禁止儲存，僅保留本次遊戲。</p><table><thead><tr><th>國字</th><th>完成次數</th><th>錯筆次數</th></tr></thead><tbody id="stats"></tbody></table></details></section><footer id="credits" hidden>筆順來源：<a href="https://github.com/g0v/zh-stroke-data" target="_blank">g0v 常用國字標準字體筆劃資料</a>（源自教育部舊版筆順學習網）。<a href="https://stroke-order.learningweb.moe.edu.tw/" target="_blank">教育部官方查詢</a>。此為家庭練習原型，尚未逐字與現行課本核對。需要網路讀取筆順 JSON；不使用攝影機、不上傳書寫紀錄。</footer></main><script>
+</style><main><header><div><small>翰林一上 · 第一、二課</small><h1>🏝️ 國字冒險島</h1></div><div class="tools"><b id="stars">⭐ 0</b><button id="settingsToggle" aria-expanded="false">設定</button><button id="parentToggle" aria-expanded="false">家長</button></div></header><section class="settings" id="settingsPanel" hidden><label>範圍 <select id="scope"><option value="all">兩課全部</option><option value="1">第一課 一起走</option><option value="2">第二課 大風吹</option><option value="weak">易錯字特訓</option></select></label><label id="penOnly"><input id="penInput" type="checkbox">僅用觸控筆</label><label style="min-height:44px"><input id="readStrokes" type="checkbox" checked style="width:20px;height:20px">朗讀筆畫名稱</label><button id="start" class="primary">開始新冒險</button></section><section class="game" id="game"><div class="info"><div id="level">準備出發！</div><div class="progress"><div id="bar" style="width:0%"></div></div><div class="prompt" id="prompt">請依照筆順寫字</div><div class="prompt" id="word"></div></div><div class="board" id="board"><canvas id="canvas" width="600" height="600" aria-label="國字書寫區"></canvas></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite">正在準備筆順資料…</div><div id="win" hidden></div><p id="playNote">一筆一筆寫，寫完再抬起手指或筆。</p></div><div class="actions"><button id="retry">重新寫這個字</button><button id="hint">提示下一筆</button><button id="sound">🔊 音效開</button></div></section><section class="parent-panel" id="parentPanel" hidden><details open><summary>家長專區｜練習紀錄</summary><p class="muted">紀錄保存在目前瀏覽器；若瀏覽器禁止儲存，僅保留本次遊戲。</p><table><thead><tr><th>國字</th><th>完成次數</th><th>錯筆次數</th></tr></thead><tbody id="stats"></tbody></table></details></section><footer id="credits" hidden>筆順來源：<a href="https://github.com/g0v/zh-stroke-data" target="_blank">g0v 常用國字標準字體筆劃資料</a>（源自教育部舊版筆順學習網）。<a href="https://stroke-order.learningweb.moe.edu.tw/" target="_blank">教育部官方查詢</a>。此為家庭練習原型，尚未逐字與現行課本核對。需要網路讀取筆順 JSON；不使用攝影機、不上傳書寫紀錄。</footer></main><script>
 'use strict';
 const entries=[['起','ㄑㄧˇ',10],['走','ㄗㄡˇ',7],['你','ㄋㄧˇ',7],['在','ㄗㄞˋ',6],['左','ㄗㄨㄛˇ',5],['我','ㄨㄛˇ',7],['右','ㄧㄡˋ',5],['和','ㄏㄜˊ',8],['向','ㄒㄧㄤˋ',6],['前','ㄑㄧㄢˊ',9],['大','ㄉㄚˋ',3],['風','ㄈㄥ',9],['吹','ㄔㄨㄟ',7],['們','ㄇㄣ˙',10],['來','ㄌㄞˊ',8],['玩','ㄨㄢˊ',8],['不','ㄅㄨˋ',4],['停','ㄊㄧㄥˊ',11],['的','ㄉㄜ˙',8],['跑','ㄆㄠˇ',12]];const weak='在左向前走吹風我們玩停跑';const $=id=>document.getElementById(id);const cv=$('canvas'),ctx=cv.getContext('2d');const S=600;let sequence=[],index=0,step=0,strokes=[],drawing=null,token=0,locked=true,hint=false,stars=0,sound=true,stats={},cache=new Map(),finished=false,audio;
+// 依照遊戲使用的 g0v 筆順排列，每個空格分隔一筆。
+const strokeNames = {
+  起: '橫 豎 橫 豎 橫 撇 捺 橫折 橫 豎曲鉤',
+  走: '橫 豎 橫 豎 橫 撇 捺',
+  你: '撇 豎 撇 橫鉤 豎鉤 撇 點',
+  在: '橫 撇 豎 橫 豎 橫',
+  左: '橫 撇 橫 豎 橫',
+  我: '撇 橫 豎鉤 挑 斜鉤 點 撇',
+  右: '橫 撇 豎 橫折 橫',
+  和: '撇 橫 豎 撇 點 豎 橫折 橫',
+  向: '撇 豎 橫折鉤 豎 橫折 橫',
+  前: '點 撇 橫 撇 橫折鉤 橫 橫 豎 豎鉤',
+  大: '橫 撇 捺',
+  風: '撇 橫斜鉤 橫 豎 橫折 橫 豎 挑 點',
+  吹: '豎 橫折 橫 撇 橫鉤 撇 捺',
+  們: '撇 豎 豎 橫折 橫 橫 豎 橫折鉤 橫 橫',
+  來: '橫 豎 撇 點 撇 點 撇 捺',
+  玩: '橫 橫 豎 挑 橫 橫 撇 豎曲鉤',
+  不: '橫 撇 豎 點',
+  停: '撇 豎 點 橫 豎 橫折 橫 點 橫鉤 橫 豎鉤',
+  的: '撇 豎 橫折鉤 橫 橫 撇 橫折鉤 點',
+  跑: '豎 橫折 橫 豎 橫 豎 挑 撇 橫折鉤 橫折 橫 豎曲鉤'
+};
+const readStrokes = $('readStrokes');
+const speech = window.speechSynthesis;
+try { readStrokes.checked = localStorage.getItem('hanziQuestSpeech') !== 'off'; } catch {}
+if (!speech || !window.SpeechSynthesisUtterance) {
+  readStrokes.checked = false;
+  readStrokes.disabled = true;
+  readStrokes.parentElement.append('（此瀏覽器不支援）');
+}
+function stopReading() {
+  if (speech?.speaking || speech?.pending) speech.cancel();
+}
+readStrokes.onchange = () => {
+  if (!readStrokes.checked) stopReading();
+  try { localStorage.setItem('hanziQuestSpeech', readStrokes.checked ? 'on' : 'off'); } catch {}
+};
+function readStroke(name) {
+  if (!readStrokes.checked || !name) return;
+  try {
+    const utterance = new SpeechSynthesisUtterance(name);
+    utterance.lang = 'zh-TW';
+    const voice = speech.getVoices().find(v => /^zh[-_]TW$/i.test(v.lang));
+    if (voice) utterance.voice = voice;
+    speech.speak(utterance);
+  } catch { /* 語音無法使用時仍顯示筆畫名稱。 */ }
+}
+function advanceAfterReading() {
+  const current = token;
+  const deadline = Date.now() + 5000;
+  setTimeout(function advance() {
+    if (current !== token) return;
+    if (readStrokes.checked && (speech.speaking || speech.pending)) {
+      if (Date.now() < deadline) return setTimeout(advance, 100);
+      stopReading();
+    }
+    index++;
+    next();
+  }, 950);
+}
 try{stats=JSON.parse(localStorage.getItem('hanziQuestStats')||'{}')||{}}catch{};function record(ch,key){const v=stats[ch]||(stats[ch]={pass:0,error:0});v[key]++;try{localStorage.setItem('hanziQuestStats',JSON.stringify(stats))}catch{};renderStats()}
 function renderStats(){$('stats').replaceChildren(...entries.map(([ch])=>{const tr=document.createElement('tr');for(const x of [ch,stats[ch]?.pass||0,stats[ch]?.error||0]){let td=document.createElement('td');td.textContent=x;tr.append(td)}return tr}))}renderStats();
 function say(t,cls=''){$('status').textContent=t;$('status').className='status '+cls}function beep(ok){if(!sound)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=ok?660:230;g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.16);o.start();o.stop(audio.currentTime+.17)}catch{}}
@@ -21,9 +82,12 @@ function setWord(ch,z){$('word').replaceChildren();const w=document.createElemen
 async function load(ch,count){if(cache.has(ch))return cache.get(ch);const cp=ch.codePointAt(0).toString(16);const urls=[`https://raw.githubusercontent.com/g0v/zh-stroke-data/master/json/${cp}.json`,`https://cdn.jsdelivr.net/gh/g0v/zh-stroke-data@master/json/${cp}.json`];for(const url of urls){try{const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!r.ok)continue;let d=await r.json();if(!Array.isArray(d)||d.length!==count||!d.every(s=>s.track?.length>=2&&s.outline?.length&&s.track.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y))))continue;d=d.map(s=>({...s,path:s.track.map(p=>({x:p.x*S/2048,y:p.y*S/2048}))}));cache.set(ch,d);return d}catch{}}throw Error('無法取得符合筆畫數的資料')}
 function controls(){ $('retry').disabled=locked||finished;$('hint').disabled=locked||finished; }
 async function next(){const t=++token;locked=true;finished=false;drawing=null;hint=false;step=0;strokes=[];$('board').className='board';$('win').hidden=true;controls();paint();if(index>=sequence.length){finished=true;$('level').textContent='全部通關！';$('bar').style.width='100%';$('word').textContent='';$('win').hidden=false;$('win').textContent='🏆 恭喜完成全部關卡！';say('你完成了 '+sequence.length+' 個國字！','goodtext');return}const [ch,z,count]=sequence[index];$('level').textContent=`第 ${index+1} 關 / 共 ${sequence.length} 關`;$('bar').style.width=(index/sequence.length*100)+'%';setWord(ch,z);say('正在載入筆順資料…');try{const data=await load(ch,count);if(t!==token)return;strokes=data;locked=false;controls();say(`請寫第 1 筆（共 ${count} 筆）`);paint()}catch{if(t!==token)return;say('筆順資料載入失敗，請確認網路後重新開始。','badtext');$('retry').disabled=false}}
-function start(){let sc=$('scope').value;sequence=entries.filter((e,i)=>sc==='all'||sc==='1'&&i<10||sc==='2'&&i>=10||sc==='weak'&&weak.includes(e[0]));for(let i=sequence.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}index=0;stars=0;$('stars').textContent='⭐ 0';next()}
+function start(){stopReading();let sc=$('scope').value;sequence=entries.filter((e,i)=>sc==='all'||sc==='1'&&i<10||sc==='2'&&i>=10||sc==='weak'&&weak.includes(e[0]));for(let i=sequence.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}index=0;stars=0;$('stars').textContent='⭐ 0';next()}
 function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*S/r.width,y:(e.clientY-r.top)*S/r.height}}
-cv.addEventListener('pointerdown',e=>{if(locked||e.button!==0||($('penInput').checked&&e.pointerType!=='pen'))return;if(drawing){if(e.pointerType==='pen'&&drawing.type!=='pen'){drawing=null}else return}e.preventDefault();cv.setPointerCapture(e.pointerId);drawing={id:e.pointerId,type:e.pointerType,points:[pos(e)]};$('board').className='board';paint()});cv.addEventListener('pointermove',e=>{if(drawing?.id!==e.pointerId)return;let p=pos(e);if(dist(p,drawing.points.at(-1))>2)drawing.points.push(p);paint()});cv.addEventListener('pointercancel',e=>{if(drawing?.id===e.pointerId){drawing=null;paint()}});cv.addEventListener('lostpointercapture',e=>{if(drawing?.id===e.pointerId){drawing=null;paint()}});cv.addEventListener('pointerup',e=>{if(drawing?.id!==e.pointerId)return;let p=drawing.points;p.push(pos(e));drawing=null;if(locked)return;const ch=sequence[index][0];if(!matches(p,strokes[step].path)){record(ch,'error');$('board').className='board bad';say(`第 ${step+1} 筆不對，再試一次！注意起點、方向和位置。`,'badtext');beep(false);paint();return}step++;hint=false;paint();beep(true);if(step===strokes.length){locked=true;controls();record(ch,'pass');stars++;$('stars').textContent='⭐ '+stars;$('board').className='board good';say('太棒了！正確通關！','goodtext');const t=token;setTimeout(()=>{if(t===token){index++;next()}},950)}else say(`正確！接著寫第 ${step+1} 筆（共 ${strokes.length} 筆）`,'goodtext')});
-function togglePanel(button,panel){const p=$(panel);p.hidden=!p.hidden;$(button).setAttribute('aria-expanded',String(!p.hidden));} $('settingsToggle').onclick=()=>togglePanel('settingsToggle','settingsPanel');$('parentToggle').onclick=()=>{togglePanel('parentToggle','parentPanel');$('credits').hidden=$('parentPanel').hidden};function resizeCanvas(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const n=Math.round(r.width*Math.min(devicePixelRatio||1,3));if(cv.width!==n||cv.height!==n){drawing=null;cv.width=n;cv.height=n;paint()}}new ResizeObserver(resizeCanvas).observe(cv);window.addEventListener('resize',resizeCanvas);$('start').onclick=()=>{$('settingsPanel').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');start()};$('retry').onclick=()=>{if(!strokes.length){next();return}if(locked)return;step=0;hint=false;drawing=null;$('board').className='board';say('從第一筆重新開始。');paint()};$('hint').onclick=()=>{if(locked)return;hint=true;paint();say(`請從橘色圓點出發，沿箭頭方向寫第 ${step+1} 筆。`)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 音效開':'🔇 音效關'};resizeCanvas();start();
+cv.addEventListener('pointerdown',e=>{if(locked||e.button!==0||($('penInput').checked&&e.pointerType!=='pen'))return;if(drawing){if(e.pointerType==='pen'&&drawing.type!=='pen'){drawing=null}else return}e.preventDefault();cv.setPointerCapture(e.pointerId);drawing={id:e.pointerId,type:e.pointerType,points:[pos(e)]};$('board').className='board';paint()});cv.addEventListener('pointermove',e=>{if(drawing?.id!==e.pointerId)return;let p=pos(e);if(dist(p,drawing.points.at(-1))>2)drawing.points.push(p);paint()});cv.addEventListener('pointercancel',e=>{if(drawing?.id===e.pointerId){drawing=null;paint()}});cv.addEventListener('lostpointercapture',e=>{if(drawing?.id===e.pointerId){drawing=null;paint()}});cv.addEventListener('pointerup',e=>{if(drawing?.id!==e.pointerId)return;let p=drawing.points;p.push(pos(e));drawing=null;if(locked)return;const ch=sequence[index][0];if(!matches(p,strokes[step].path)){record(ch,'error');$('board').className='board bad';say(`第 ${step+1} 筆不對，再試一次！注意起點、方向和位置。`,'badtext');beep(false);paint();return}const name=strokeNames[ch]?.split(' ')[step];
+step++;hint=false;paint();beep(true);readStroke(name);
+const feedback=name ? name+'！' : '正確！';
+if(step===strokes.length){locked=true;controls();record(ch,'pass');stars++;$('stars').textContent='⭐ '+stars;$('board').className='board good';say(feedback+'太棒了！正確通關！','goodtext');advanceAfterReading()}else say(`${feedback}接著寫第 ${step+1} 筆（共 ${strokes.length} 筆）`,'goodtext')});
+function togglePanel(button,panel){const p=$(panel);p.hidden=!p.hidden;$(button).setAttribute('aria-expanded',String(!p.hidden));} $('settingsToggle').onclick=()=>togglePanel('settingsToggle','settingsPanel');$('parentToggle').onclick=()=>{togglePanel('parentToggle','parentPanel');$('credits').hidden=$('parentPanel').hidden};function resizeCanvas(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const n=Math.round(r.width*Math.min(devicePixelRatio||1,3));if(cv.width!==n||cv.height!==n){drawing=null;cv.width=n;cv.height=n;paint()}}new ResizeObserver(resizeCanvas).observe(cv);window.addEventListener('resize',resizeCanvas);$('start').onclick=()=>{$('settingsPanel').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');start()};$('retry').onclick=()=>{if(!strokes.length){next();return}if(locked)return;stopReading();step=0;hint=false;drawing=null;$('board').className='board';say('從第一筆重新開始。');paint()};$('hint').onclick=()=>{if(locked)return;hint=true;paint();say(`請從橘色圓點出發，沿箭頭方向寫第 ${step+1} 筆。`)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 音效開':'🔇 音效關'};resizeCanvas();start();
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script></html>
